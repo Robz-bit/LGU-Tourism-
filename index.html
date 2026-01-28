@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banaue Tourism Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+</head>
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const nav = document.getElementById("nav-links");
+
+  toggle.addEventListener("click", () => {
+    nav.classList.toggle("show");
+  });
+</script>
+<script>
+window.addEventListener('load', () => {
+    const hero = document.querySelector('.hero');
+    hero.classList.add('zoom-out'); // triggers the CSS transition
+});
+</script>
+<body>
+    <header>
+        <div class="nav-logo">
+     <img src="/images/LGU LOGO.png" alt="Logo 2"></div>
+
+  <nav class="navbar">
+    <!-- Hamburger icon -->
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+          
+    <ul class="nav-links" id="nav-links">
+        
+      <li class="active"><a href="#">Home</a></li>
+      <li>
+        <a href="#">Visit ▾</a>
+        <ul class="dropdown">
+          <li><a href="attractions.html">Attractions</a></li>
+
+          <li><a href="#">Activities</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="#">Plan ▾</a>
+        <ul class="dropdown">
+          <li><a href="#">Travel Tips</a></li>
+
+          <li><a href="#">Accommodations</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="#">Connect ▾</a>
+        <ul class="dropdown">
+          <li><a href="#">Contact</a></li>
+
+          <li><a href="#">Social Media</a></li>
+        </ul>
+      </li>
+
+      <li><a href="#">Bulletin</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+    <main>
+        
+        <div class="hero">
+            <div class="hero-content">
+               
+                <h1>Its more fun in Banaue</h1>
+                <p>Discover Yourself</p>
+                <br>
+                <p class="description">
+                    Banaue is a town in Ifugao, Philippines, 
+                    known for its breathtaking rice terraces carved into the mountains. 
+                    These terraces are over 2,000 years old and showcase 
+                    the rich culture and ingenuity of the Ifugao people.
+                </p>
+                <br>
+                <div class="buttons">
+                    <a href="#" class="btn">Discover</a>
+                    <a href="#" class="btn">Register</a>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">
+  <div class="footer-content">
+
+    <h3>Banaue Tourism</h3>
+    <p>Discover nature, culture, and adventure.</p>
+
+    <!-- Footer Images / Logos -->
+    <div class="footer-images">
+      <img src="/images/PHIL.png" alt="Logo 1">
+      <img src="/images/LGU LOGO.png" alt="Logo 2">
+      <img src="/images/images.png" alt="Logo 3">
+    </div>
+
+    <!-- Footer Links -->
+    <div class="footer-links">
+      <a href="#">Home</a>
+      <a href="#">Visit</a>
+      <a href="#">Plan</a>
+      <a href="#">Contact</a>
+    </div>
+<!-- Right content -->
+        <div class="footer-social">
+            <div class="social-icons">
+                <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="mailto:youremail@example.com"><i class="fas fa-envelope"></i></a>
+                <a href="tel:+1234567890"><i class="fas fa-phone"></i></a>
+            </div>
+        </div>
+    
+    <p class="copyright">
+      © 2026 Banaue Tourism. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+    </main>
+</body>
+</html>

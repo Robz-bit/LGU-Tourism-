@@ -1,0 +1,414 @@
+/* Reset default margins */
+/* Index.html */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    font-family: 'Arial', sans-serif;
+    height: 100%;
+}
+
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    padding: 10px 20px;
+
+    display: flex;           /* enable flexbox */
+    justify-content: center; /* center horizontally */
+    align-items: center;     /* center vertically */
+}
+
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: right;
+  padding: 10px 20px;
+  background: rgba(0,0,0,0.6);
+}
+.nav-logo img {
+    width: 50px;
+    height: auto;
+    display: block;
+    float: left;
+    margin-left: 0; /* remove any spacing */
+    padding-left: 0; /* remove padding if parent has any */
+}
+
+
+/* Navigation links */
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 80px; /* much bigger gap between links */
+    
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 4px; /* more spacing between letters */
+    text-transform: uppercase;
+    font-size: 18px; /* slightly bigger text for readability */
+    padding: 5px 0;
+    position: relative;
+    transition: all 0.4s ease;
+    
+}
+
+/* Animated gradient underline */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, #FFD700, #FF8C00);
+    transition: width 0.4s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: #FFD700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+    transform: scale(1.1);
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  color: white;
+  cursor: pointer;
+}
+
+/* Dropdown */
+.dropdown {
+  display: none;
+  position: absolute;
+  background: rgba(0,0,0,0.9);
+  list-style: none;
+  padding: 10px;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links li:hover .dropdown {
+  display: block;
+}
+
+/* 📱 MOBILE VIEW */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: rgba(0,0,0,0.9);
+    position: absolute;
+    top: 60px;
+    left: 0;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-links li {
+    padding: 12px;
+    text-align: center;
+  }
+
+  .dropdown {
+    position: static;
+  }
+}
+
+
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    padding-top: 60px;
+    overflow: hidden; /* hide overflow during zoom */
+}
+
+/* Pseudo-element for background image + overlay */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Dark green overlay + background image */
+    background: 
+        linear-gradient(rgba(1, 41, 1, 0.5), rgba(1, 46, 1, 0.5)),
+        url('https://touristdrivermanila.com/wp-content/uploads/2023/05/Batad-Rice-Terraces.jpg') no-repeat center center/cover;
+    
+    background-size: cover;
+    
+    /* Start zoomed in */
+    transform: scale(1.2);
+    transition: transform 1.5s ease-out;
+    z-index: -1; /* behind hero content */
+}
+
+/* Trigger zoom-out */
+.hero.zoom-out::before {
+    transform: scale(1); /* final size */
+}
+
+
+.hero-content img{
+    width: 100px; /* adjust to your desired size */
+    height: auto; /* maintain aspect ratio */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* adds shadow */
+    border-radius: 8px; /* optional: makes corners slightly rounded */
+
+}
+.hero-content h1 {
+    font-size: 8rem;
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1.2;
+
+    /* Animation */
+    transform: translateY(-100px); /* start slightly above */
+    opacity: 0;                    /* start invisible */
+    animation: slideIn 1s ease-out forwards;
+}
+
+/* Keyframes for sliding down */
+@keyframes slideIn {
+    0% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+
+.hero-content p {
+    font-size: 3rem;
+    margin: 10px auto;       /* centers the block horizontally */
+    color: #fff;
+
+    text-align: center;      /* centers the text inside */
+    max-width: 500px;        /* keeps width limited */
+    line-height: 1.6;        /* makes it easier to read */
+    word-wrap: break-word;   /* break long words if necessary */
+}
+
+
+
+.hero-content .description {
+    font-size: 1rem;
+    text-align: justify;      /* justify text */
+    max-width: 600px;         /* limit width */
+    margin: 20px auto;        /* centers the paragraph */
+    line-height: 1.6;         /* readability */
+    word-wrap: break-word;
+
+    /* Highlight shape behind text */
+    background: rgba(0, 36, 0, 0.6); /* semi-transparent dark green */
+    color: #fff;                      /* text color */
+    padding: 15px 20px;               /* space inside the shape */
+    border-radius: 12px;               /* rounded corners */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3); /* subtle shadow for depth */
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 12px 25px;
+    border: 2px solid rgb(200, 235, 6);
+    border-radius: 5px;
+    color: rgb(202, 236, 4);
+    transition: all 0.3s ease;
+}
+
+.btn {
+    background-color: rgba(2, 56, 44, 0.877); /* slightly transparent black */
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(242, 247, 0, 0.3);
+}
+
+.btn:hover {
+    background-color: rgba(198, 253, 0, 0.9); /* slightly transparent white */
+    color: rgb(255, 255, 255);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 12px rgba(217, 224, 218, 0.4);
+}
+
+
+.footer {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(20, 20, 20, 0.95));
+    color: #fff;
+    padding: 20px 15px; /* lower height */
+    text-align: center;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Footer heading */
+.footer-content h3 {
+    font-size: 1.4rem; /* slightly smaller */
+    margin-bottom: 5px; /* tighter spacing */
+    letter-spacing: 1px;
+    color: #FFD700;
+    text-transform: uppercase;
+}
+
+/* Footer text */
+.footer-content p {
+    font-size: 0.9rem; /* smaller text */
+    opacity: 0.85;
+    margin-bottom: 10px; /* less vertical spacing */
+    line-height: 1.4; /* tighter line spacing */
+}
+
+/* Images */
+.footer-images {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* smaller gap */
+    margin: 10px 0; /* less spacing */
+    flex-wrap: wrap;
+}
+
+.footer-images img {
+    width: 45px; /* smaller images */
+    height: auto;
+    opacity: 0.9;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 8px;
+}
+
+.footer-images img:hover {
+    transform: scale(1.15) rotate(3deg); /* slightly smaller hover scale */
+    box-shadow: 0 6px 15px rgba(255, 215, 0, 0.5);
+}
+
+/* Links */
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* smaller gap */
+    flex-wrap: wrap;
+    margin: 10px 0;
+}
+
+.footer-links a {
+    color: #FFD700;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #fff;
+    transform: scale(1.05);
+    text-shadow: 0 0 4px rgba(255, 215, 0, 0.8);
+}
+
+/* Copyright */
+.footer .copyright {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-top: 10px;
+    letter-spacing: 1px;
+    
+    display: inline-block; /* makes border wrap tightly around text */
+    padding: 5px 10px; /* space between text and border */
+    border: 1px solid rgba(250, 248, 248, 0.7); /* the border color */
+    border-radius: 50px; /* makes it rounded, like a capsule */
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .footer-images img {
+        width: 40px;
+    }
+
+    .footer-links {
+        gap: 10px;
+    }
+
+    .footer-content h3 {
+        font-size: 1.2rem;
+    }
+
+    .footer-content p {
+        font-size: 0.85rem;
+    }
+}
+/* Right social icons */
+.footer-social {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    flex: 1;
+}
+
+/* Optional: adjust social icons spacing */
+.footer .social-icons {
+    margin-top: 0; /* remove extra margin */
+}
+
+.footer .social-icons a {
+    color: #fff;
+    margin-left: 15px;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+}
+
+.footer .social-icons a:hover {
+    color: #00aced;
+}
